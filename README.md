@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/banner-dark.png">
+  <img src="art/banner-light.png" width="1280" alt="composer-store: three projects' vendor/laravel/framework linked to one copy in the store, and five Laravel projects taking 176 MiB on disk instead of 375 MiB">
+</picture>
+
 # composer-store
 
 A Composer 2 plugin that gives PHP a pnpm-style global package store.
