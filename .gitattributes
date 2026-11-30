@@ -1,5 +1,6 @@
 # Only the plugin goes into the archives Composer downloads: src/, bin/, composer.json, the README and LICENSE.
 /.github            export-ignore
+/art               export-ignore
 /benchmarks         export-ignore
 /spike              export-ignore
 /tests              export-ignore

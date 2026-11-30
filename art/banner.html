@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- The README banners and GitHub's social preview. Edit, then run `php art/render.php`.
+     The theme comes from the URL: banner.html#light or banner.html#dark. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>composer-store banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #4fd8cb;
+    --amber: #f6b343;
+    --bg: #0b0d12;
+    --ink: #f1f3f7;
+    --muted: #9aa2b4;
+    --line: #262b37;
+    --card: #12151d;
+    --head: #171b25;
+    --hot: #1f1a10;
+  }
+  body.light {
+    --cyan: #0c8f83;
+    --amber: #b86e00;
+    --bg: #fafbfc;
+    --ink: #141821;
+    --muted: #5a6274;
+    --line: #e1e5ec;
+    --card: #ffffff;
+    --head: #f3f5f8;
+    --hot: #fff6e6;
+  }
+  * { box-sizing: border-box; margin: 0; font-variant-ligatures: none; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(600px 380px at 6% 0%, color-mix(in oklab, var(--cyan) 18%, transparent), transparent 70%),
+      radial-gradient(560px 380px at 100% 100%, color-mix(in oklab, var(--amber) 16%, transparent), transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--ink) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--ink) 5%, transparent) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(900px 420px at 30% 40%, #000 30%, transparent 75%);
+  }
+  .canvas { position: relative; display: grid; grid-template-columns: 500px 628px; height: 100%; padding: 0 56px 0 72px; align-items: center; gap: 24px; }
+
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .eyebrow b { font-weight: 500; color: var(--ink); }
+  h1 { font-size: 64px; font-weight: 600; letter-spacing: -.035em; line-height: 1; }
+  h1 .c { color: var(--cyan); }
+  h1 .dash { color: var(--muted); padding: 0 .02em; }
+  h1 .s { color: var(--amber); }
+  .tagline { margin-top: 18px; font-size: 25px; line-height: 1.3; max-width: 440px; }
+  .tagline code { font-family: 'JetBrains Mono', monospace; font-size: .86em; color: var(--cyan); }
+  .meta { margin-top: 30px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .chip { font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in oklab, var(--card) 70%, transparent); }
+  .install { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); padding: 6px 0 6px 6px; }
+  .install::before { content: '$ '; color: var(--cyan); }
+
+  /* The scene: three projects whose vendor/ links to one copy in the store. */
+  .scene { position: relative; width: 628px; height: 400px; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .project {
+    position: absolute; left: 0; width: 226px; height: 70px; padding: 12px 14px 0 16px;
+    border-radius: 12px; background: var(--card); border: 1px solid var(--line);
+    box-shadow: 0 20px 50px -24px rgb(0 0 0 / .6);
+  }
+  body.light .project, body.light .store { box-shadow: 0 22px 50px -26px rgb(30 50 80 / .28); }
+  .project::before { content: ''; position: absolute; left: -1px; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--cyan); }
+  .project .name { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .project .name span { color: var(--muted); font-weight: 500; }
+  .project .path { margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .project .path b { font-weight: 500; color: var(--ink); }
+  .p1 { top: 28px; } .p2 { top: 117px; } .p3 { top: 206px; }
+
+  .store {
+    position: absolute; left: 368px; top: 36px; width: 260px;
+    border-radius: 14px; background: var(--card); border: 1px solid var(--line); overflow: hidden;
+    box-shadow: 0 30px 80px -24px rgb(0 0 0 / .6);
+  }
+  .store .head { height: 46px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: var(--head); border-bottom: 1px solid var(--line); }
+  .store .head .where { font-size: 12px; color: var(--muted); }
+  .store .head .tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--amber); color: #1b1203; letter-spacing: .02em; }
+  body.light .store .head .tag { color: #fff; }
+  .row { height: 38px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 12.5px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row .v { color: var(--muted); }
+  .row.hot { background: var(--hot); box-shadow: inset 3px 0 0 var(--amber); }
+  .row.hot .n { color: var(--amber); font-weight: 600; }
+  .row .x { margin-left: 8px; font-size: 11px; color: var(--amber); }
+  .store .foot { padding: 11px 14px 13px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .store .foot b { color: var(--ink); font-weight: 600; }
+
+  svg.links { position: absolute; inset: 0; overflow: visible; }
+  svg.links path { fill: none; stroke: var(--cyan); stroke-width: 1.6; stroke-dasharray: 5 5; opacity: .9; }
+  svg.links circle { fill: var(--cyan); }
+  .kind { position: absolute; left: 238px; top: 6px; font-size: 11px; color: var(--cyan); letter-spacing: .04em; }
+
+  .callout {
+    position: absolute; left: -6px; bottom: 18px;
+    font-family: 'JetBrains Mono', monospace; font-size: 15px;
+    padding: 10px 14px; border-radius: 10px;
+    background: color-mix(in oklab, var(--card) 92%, transparent); border: 1px solid var(--line);
+    box-shadow: 0 16px 40px -14px rgb(0 0 0 / .5);
+  }
+  body.light .callout { box-shadow: 0 16px 36px -16px rgb(30 50 80 / .3); }
+  .callout .k { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 4px; letter-spacing: .08em; text-transform: uppercase; }
+  .callout .was { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--muted) 60%, transparent); }
+  .callout .to { color: var(--muted); padding: 0 6px; }
+  .callout .now { color: var(--amber); font-weight: 600; }
+  .callout .less { margin-left: 10px; font-size: 12px; color: var(--cyan); }
+</style>
+</head>
+<body class="dark">
+  <div class="grid"></div>
+  <div class="canvas">
+    <div class="copy">
+      <div class="eyebrow">A <b>Composer 2</b> plugin</div>
+      <h1><span class="c">composer</span><span class="dash">-</span><span class="s">store</span></h1>
+      <p class="tagline">One copy of each package version, linked into every <code>vendor/</code>.</p>
+      <div class="meta">
+        <span class="chip">Reflinks</span><span class="chip">Hard links</span>
+        <span class="install">composer global require wuemv/composer-store</span>
+      </div>
+    </div>
+    <div class="scene">
+      <svg class="links" viewBox="0 0 628 400" width="628" height="400" aria-hidden="true">
+        <!-- From each project's right edge to the laravel/framework row of the store. -->
+        <path d="M226 63 C 300 63, 300 139, 368 139" />
+        <path d="M226 152 C 300 152, 300 139, 368 139" />
+        <path d="M226 241 C 300 241, 300 139, 368 139" />
+        <circle cx="226" cy="63" r="3.5" /><circle cx="226" cy="152" r="3.5" /><circle cx="226" cy="241" r="3.5" />
+        <circle cx="368" cy="139" r="4" />
+      </svg>
+      <span class="kind mono">linked, not copied</span>
+
+      <div class="project p1"><div class="name">shop<span>/</span></div><div class="path mono">vendor/<b>laravel/framework</b></div></div>
+      <div class="project p2"><div class="name">blog<span>/</span></div><div class="path mono">vendor/<b>laravel/framework</b></div></div>
+      <div class="project p3"><div class="name">crm<span>/</span></div><div class="path mono">vendor/<b>laravel/framework</b></div></div>
+
+      <div class="store mono">
+        <div class="head"><span class="where">~/.composer/store</span><span class="tag">store</span></div>
+        <div class="row"><span class="n">symfony/console</span><span class="v">v8.1.12</span></div>
+        <div class="row hot"><span class="n">laravel/framework</span><span class="v">v13.44.1<span class="x">×3</span></span></div>
+        <div class="row"><span class="n">guzzlehttp/guzzle</span><span class="v">8.6.0</span></div>
+        <div class="row"><span class="n">nesbot/carbon</span><span class="v">3.15.1</span></div>
+        <div class="row"><span class="n">monolog/monolog</span><span class="v">3.13.0</span></div>
+        <div class="foot"><b>1 copy</b> on disk per version</div>
+      </div>
+
+      <div class="callout"><span class="k">five Laravel projects on disk</span><span class="was">375 MiB</span><span class="to">→</span><span class="now">176 MiB</span><span class="less">−53%</span></div>
+    </div>
+  </div>
+  <script>
+    document.body.className = location.hash === '#light' ? 'light' : 'dark';
+  </script>
+</body>
+</html>

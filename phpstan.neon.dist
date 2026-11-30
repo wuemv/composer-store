@@ -10,6 +10,7 @@ parameters:
         - tests
         - benchmarks
         - install.php
+        - art/render.php
         - bin/composer-store
     excludePaths:
         - tests/Fixtures
